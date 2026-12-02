@@ -63,11 +63,6 @@ This project is a real-time distraction detection system that uses MediaPipe and
 
 ## Collaborators
 
-This project is developed and maintained by:
-
-- [Arya](https://github.com/Arya0077)
-- [Anant](https://github.com/AnantKhandaka)
-- [Zubin](https://github.com/IMPULSINATOR)
 
 <p align="center">
   <img src="https://github.com/Arya0077.png?size=50" alt="Arya0077" width="50" height="50" style="border-radius:50%; margin-right: 10px;">
