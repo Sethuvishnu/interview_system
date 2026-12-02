@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Coach</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f5f5f7; --card:#ffffff; --soft:#f5f5f7; --text:#1d1d1f; --muted:#6e6e73; --faint:#aeaeb2;
+  --line:rgba(0,0,0,.08); --track:rgba(0,0,0,.07); --glass:rgba(245,245,247,.72);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05);
+  --blue:#007aff; --green:#34c759; --orange:#ff9500; --red:#ff3b30; --pink:#ff2d55; --purple:#af52de;
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#000000; --card:#1c1c1e; --soft:#2c2c2e; --text:#f5f5f7; --muted:#98989d; --faint:#636366;
+  --line:rgba(255,255,255,.1); --track:rgba(255,255,255,.1); --glass:rgba(0,0,0,.7);
+  --shadow:none;
+  --blue:#0a84ff; --green:#30d158; --orange:#ff9f0a; --red:#ff453a; --pink:#ff375f; --purple:#bf5af2;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI Variable Display","Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px;line-height:1.4;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;
+  transition:background .3s,color .3s;
+}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:30;background:var(--glass);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:10px 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.015em}
+.logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--purple))}
+.nav-r{justify-self:end}
+.seg{display:inline-flex;background:var(--soft);border-radius:980px;padding:3px;gap:2px;transition:opacity .2s}
+:root:not([data-theme="dark"]) .seg{background:rgba(0,0,0,.06)}
+.seg button{border:0;background:transparent;padding:6px 20px;border-radius:980px;font-size:14px;font-weight:500;cursor:pointer;color:var(--muted);transition:background .2s,color .2s,box-shadow .2s}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.btn{border:0;border-radius:980px;padding:9px 18px;font-size:14px;font-weight:500;cursor:pointer;transition:transform .15s,background .2s,opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover:not(:disabled){opacity:.9}
+.btn.ghost{background:var(--soft);color:var(--text)}
+:root:not([data-theme="dark"]) .btn.ghost{background:rgba(0,0,0,.06)}
+.btn.ghost:hover:not(:disabled){background:var(--track)}
+.btn.danger{background:var(--red);color:#fff}
+.btn.lg{padding:14px 30px;font-size:17px}
+.btn.sm{padding:7px 14px;font-size:13.5px}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center;cursor:pointer;color:var(--text);transition:background .2s,opacity .2s}
+:root:not([data-theme="dark"]) .icon-btn{background:rgba(0,0,0,.06)}
+.icon-btn:hover{background:var(--track)}
+.icon-btn.off{opacity:.45}
+.btn:focus-visible,.icon-btn:focus-visible,.seg button:focus-visible,summary:focus-visible,.rec-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- layout ---------- */
+main{max-width:1120px;margin:0 auto;padding:30px 28px 70px}
+.view{display:none}
+.view.active{display:block;animation:fade .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.eyebrow{color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.note{margin-top:22px;color:var(--muted);font-size:12.5px;line-height:1.55;text-align:center}
+.spacer{flex:1}
+#v-progress iframe{display:block;width:100%;height:calc(100vh - 53px);border:0;background:var(--bg)}
+
+/* ---------- home ---------- */
+.hero{text-align:center;padding:44px 0 34px}
+.orb{width:96px;height:96px;border-radius:50%;margin:0 auto 26px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 18px 44px rgba(10,132,255,.32)}
+.hero h1{font-size:54px;line-height:1.04;letter-spacing:-.04em;margin:0 auto 14px;max-width:780px;font-weight:700;text-wrap:balance}
+.lead{font-size:19px;color:var(--muted);max-width:620px;margin:0 auto 30px;line-height:1.4}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:10px 0 18px}
+.feat{background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.feat .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:14px}
+.feat b{display:block;font-size:16px;letter-spacing:-.018em;margin-bottom:4px}
+.feat span{color:var(--muted);font-size:14px}
+.group{padding:6px 0 4px}
+.group-h{padding:16px 24px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.group-h h2{margin:0;font-size:20px;font-weight:650;letter-spacing:-.022em}
+.group-h small{display:block;margin-top:2px;color:var(--muted);font-size:13px;font-weight:400;letter-spacing:-.005em}
+.link{border:0;background:none;color:var(--blue);font-size:14px;cursor:pointer;padding:4px 0}
+.rows{margin:0;padding:0;list-style:none}
+.row{display:flex;gap:14px;align-items:center;padding:13px 24px;border-top:1px solid var(--line)}
+.row .rt{flex:1;min-width:0}
+.row .rt b{display:block;font-weight:550}
+.row .rt span{display:block;color:var(--muted);font-size:13px}
+.st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+.st.ok{background:var(--green)}.st.warn{background:var(--orange)}.st.bad{background:var(--red)}.st.checking{background:transparent}
+.spin{width:18px;height:18px;border-radius:50%;border:2.4px solid var(--track);border-top-color:var(--blue);animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ---------- interview ---------- */
+.iv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.iv-result{grid-column:1/-1}
+.cam-card{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#0b0b0d;box-shadow:var(--shadow)}
+.cam-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.cam-load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:#8e8e93;font-size:14px}
+.cam-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px;z-index:3}
+.pill-g{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:600;background:rgba(0,0,0,.5);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill-g i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.pill-g.ok i{background:var(--green)}
+.pill-g.rec i{background:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.cam-bottom{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;text-align:center;color:#fff;font-size:14px;font-weight:500;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);z-index:3}
+.count{position:absolute;inset:0;display:grid;place-items:center;font-size:130px;font-weight:700;color:#fff;background:rgba(0,0,0,.3);z-index:4;letter-spacing:-.05em}
+.count b{animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{transform:scale(1.6);opacity:0}to{transform:none;opacity:1}}
+
+.iv-main{display:flex;flex-direction:column;gap:16px}
+.meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--soft);color:var(--muted)}
+:root:not([data-theme="dark"]) .chip{background:rgba(0,0,0,.06)}
+.chip[data-d="easy"]{color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.chip[data-d="medium"]{color:var(--orange);background:color-mix(in srgb,var(--orange) 14%,transparent)}
+.chip[data-d="hard"]{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.q-card{padding:28px 28px 30px}
+.q-card .eyebrow{margin-bottom:10px}
+.q-text{font-size:clamp(22px,2.5vw,30px);line-height:1.25;font-weight:650;letter-spacing:-.027em}
+.q-text.swap{animation:fade .5s cubic-bezier(.2,.8,.2,1) both}
+.controls{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 4px}
+.rec-btn{width:80px;height:80px;border-radius:50%;border:4px solid var(--text);background:transparent;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s,opacity .2s}
+.rec-btn span{width:58px;height:58px;border-radius:50%;background:var(--red);transition:width .25s cubic-bezier(.2,.8,.2,1),height .25s cubic-bezier(.2,.8,.2,1),border-radius .25s}
+.rec-btn:hover:not(:disabled){transform:scale(1.04)}
+.rec-btn:active:not(:disabled){transform:scale(.96)}
+.rec-btn.recording span{width:28px;height:28px;border-radius:8px}
+.rec-btn.recording{animation:pulse 1.7s infinite}
+.rec-btn:disabled{opacity:.3;cursor:default}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 45%,transparent)}70%{box-shadow:0 0 0 18px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.rec-label{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.hint{color:var(--muted);font-size:13px}
+kbd{font:inherit;font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.wave{display:flex;align-items:center;gap:5px;height:34px}
+.wave i{width:5px;height:6px;border-radius:3px;background:var(--red);transition:height .14s ease-out}
+.steps h3{margin:0 0 14px;font-size:17px;letter-spacing:-.02em}
+.steps ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.steps li{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14.5px;transition:color .3s}
+.steps li.active{color:var(--text);font-weight:550}
+.steps li.done{color:var(--text)}
+.steps li.skipped{color:var(--faint)}
+.si{width:22px;height:22px;display:grid;place-items:center;flex:none}
+.si .dotp{width:8px;height:8px;border-radius:50%;background:var(--track)}
+.si .tick{width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.si .dash{width:10px;height:2px;background:var(--faint);border-radius:2px}
+
+/* ---------- get ready (camera positioning) ---------- */
+.guide{position:absolute;left:50%;top:44%;width:38%;height:66%;transform:translate(-50%,-50%);border:3px dashed rgba(255,255,255,.8);border-radius:50%/48%;z-index:2;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.3);transition:border-color .25s}
+.guide.ok{border-color:var(--green);border-style:solid}
+.shoulders{position:absolute;left:50%;bottom:-2%;width:74%;height:20%;transform:translateX(-50%);border:3px dashed rgba(255,255,255,.45);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:2;pointer-events:none}
+.guide-label{position:absolute;left:50%;top:7%;transform:translateX(-50%);z-index:3;font-size:12.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.5);padding:5px 12px;border-radius:99px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);white-space:nowrap}
+.rd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.rd-side{display:flex;flex-direction:column;gap:16px}
+.rd-side h2{margin:0 0 4px;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.rd-side .sub{color:var(--muted);margin:0 0 4px}
+.live-msg{padding:16px 20px;border-radius:18px;font-weight:600;font-size:16px;letter-spacing:-.015em;background:color-mix(in srgb,var(--orange) 14%,transparent);color:var(--orange);transition:background .25s,color .25s}
+.live-msg.ok{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+.st.idle{background:var(--track)}
+.rd-card{padding:6px 0}
+.rd-card .row:first-child{border-top:0}
+.tips{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:14.5px;color:var(--muted)}
+.tips li{display:flex;gap:10px;align-items:flex-start}
+.tips li b{color:var(--text);font-weight:600}
+.tips svg{flex:none;margin-top:2px;color:var(--blue)}
+.rd-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- rings, result ---------- */
+.ring{position:relative;flex:none}
+.ring svg{width:100%;height:100%;display:block}
+.ring-fg{transition:stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)}
+.ring-mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-mid b{font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--text)}
+.ring-mid span{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-top:3px}
+.res-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.res-head .txt{flex:1;min-width:240px}
+.res-head p{margin:8px 0 0;font-size:15px;line-height:1.5}
+.pill{display:inline-block;font-size:12.5px;font-weight:650;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;margin-top:22px}
+.sub-row{font-size:13px}
+.sub-row .top{display:flex;justify-content:space-between;margin-bottom:5px;color:var(--muted)}
+.sub-row .top b{color:var(--text);font-weight:600}
+.tr{height:6px;border-radius:99px;background:var(--track);overflow:hidden}
+.fl{height:100%;border-radius:99px;transition:width 1s cubic-bezier(.22,1,.36,1);width:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-size:13px;padding:5px 12px;border-radius:99px;line-height:1.3}
+.tag.good{color:var(--green);background:color-mix(in srgb,var(--green) 13%,transparent)}
+.tag.gap{color:var(--orange);background:color-mix(in srgb,var(--orange) 14%,transparent)}
+.tag.neutral{color:var(--muted);background:var(--soft)}
+.said{margin-top:18px}
+.said summary{cursor:pointer;color:var(--blue);font-size:14px;list-style:none}
+.said summary::-webkit-details-marker{display:none}
+.quote{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.5;margin-top:10px}
+
+/* ---------- summary ---------- */
+.sum-hero{text-align:center;padding:34px 0 10px}
+.sum-hero h1{font-size:48px;letter-spacing:-.035em;line-height:1.05;margin:6px 0 6px;font-weight:700}
+.sum-hero p{color:var(--muted);font-size:17px;margin:0}
+.sum-rings{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;padding:30px 0 18px}
+.sum-rings .item{text-align:center;color:var(--muted);font-size:13px;font-weight:500}
+.sum-rings .item .ring{margin:0 auto 10px}
+.rounds details{border-top:1px solid var(--line)}
+.rounds details:first-of-type{border-top:0}
+.rounds summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto 44px 14px;gap:14px;align-items:center;padding:14px 4px;border-radius:12px}
+.rounds summary::-webkit-details-marker{display:none}
+.rounds summary:hover{background:var(--soft)}
+.badge{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:650;font-size:14px}
+.q-t{font-weight:550;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.score{font-size:22px;font-weight:700;letter-spacing:-.03em;text-align:right}
+.chev{width:8px;height:8px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(-45deg);transition:transform .25s}
+details[open] .chev{transform:rotate(45deg)}
+.detail{padding:4px 4px 20px 48px;display:grid;gap:14px}
+.detail .lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.sum-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+
+/* ---------- sheet, toast, offline ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;z-index:60;animation:fadeonly .2s both}
+@keyframes fadeonly{from{opacity:0}to{opacity:1}}
+.sheet{background:var(--card);border-radius:24px;padding:26px;width:min(400px,calc(100vw - 40px));box-shadow:0 30px 80px rgba(0,0,0,.35);animation:sheet .35s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes sheet{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+.sheet h3{margin:0 0 6px;font-size:20px;letter-spacing:-.022em}
+.sheet p{margin:0 0 22px;color:var(--muted)}
+.sheet .acts{display:flex;gap:10px}
+.sheet .acts .btn{flex:1;padding:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:11px 20px;border-radius:99px;font-size:14px;font-weight:500;transition:.35s cubic-bezier(.2,.8,.2,1);z-index:80;pointer-events:none;max-width:calc(100vw - 40px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.offline{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-content:center;text-align:center;padding:30px}
+.offline h2{font-size:28px;letter-spacing:-.03em;margin:0 0 8px}
+.offline p{color:var(--muted);font-size:17px;margin:0}
+
+@media (max-width:980px){
+  .iv,.rd{grid-template-columns:minmax(0,1fr)}
+  .hero h1{font-size:40px}
+  .features{grid-template-columns:minmax(0,1fr)}
+  main{padding:22px 18px 60px}
+  .nav-in{padding:10px 16px}
+  .brand span.t{display:none}
+}
+@media (max-width:640px){.rounds summary{grid-template-columns:30px 1fr 40px 12px}.rounds .pill{display:none}.detail{padding-left:4px}.sum-hero h1{font-size:36px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="nav-in">
+  <div class="brand">
+    <span class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></span>
+    <span class="t">Interview Coach</span>
+  </div>
+  <div class="seg" id="seg" role="tablist">
+    <button data-tab="practice" class="on" role="tab">Practice</button>
+    <button data-tab="progress" role="tab">Progress</button>
+  </div>
+  <div class="nav-r"><button class="icon-btn" id="themeBtn" title="Toggle appearance" aria-label="Toggle appearance"></button></div>
+</div></header>
+
+<main id="main">
+
+  <!-- HOME -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <div class="orb"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <h1>Interview practice that adapts to you.</h1>
+      <p class="lead">Answer out loud. Get instant feedback on what you said and how you said it, with questions that get harder as you improve.</p>
+      <div class="cta">
+        <button class="btn primary lg" id="startBtn">Start interview</button>
+        <button class="btn ghost lg" id="progBtn">View progress</button>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feat"><div class="ic" style="background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 4 7-9M15 8h5v5"/></svg></div><b>Adaptive</b><span>The next question is chosen from how well you just answered.</span></div>
+      <div class="feat"><div class="ic" style="background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></div><b>The full picture</b><span>Content, eye contact, expression and voice stress together.</span></div>
+      <div class="feat"><div class="ic" style="background:color-mix(in srgb,var(--purple) 15%,transparent);color:var(--purple)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><b>Private</b><span>Speech, video and scoring all run on this computer.</span></div>
+    </div>
+    <div class="card group">
+      <div class="group-h"><div><h2 id="checkTitle">Readiness</h2><small id="checkSub"></small></div><button class="link" id="recheckBtn">Check again</button></div>
+      <ul class="rows" id="checkList"></ul>
+    </div>
+    <p class="note">Confidence and composure are rule-based proxies from gaze, expression and voice, not validated measures.</p>
+  </section>
+
+  <!-- GET READY (camera positioning) -->
+  <section class="view" id="v-ready">
+    <div class="rd">
+      <div class="cam-card">
+        <div class="cam-load" id="camRLoad"><div class="spin"></div>Starting camera…</div>
+        <img id="camR" alt="Camera preview">
+        <div class="guide" id="guide"></div>
+        <div class="shoulders"></div>
+        <div class="guide-label">Fit your face inside the oval</div>
+        <div class="cam-top">
+          <span class="spacer"></span>
+          <span class="pill-g" id="facePillR"><i></i><span id="faceTxtR">Looking for you…</span></span>
+        </div>
+      </div>
+      <div class="rd-side">
+        <div>
+          <div class="eyebrow">Before we begin</div>
+          <h2>Get in position</h2>
+          <p class="sub">Check how you appear on camera. The preview is mirrored, like a mirror.</p>
+        </div>
+        <div class="live-msg" id="liveMsg">Looking for you…</div>
+        <div class="card rd-card"><ul class="rows" id="posList"></ul></div>
+        <div class="card">
+          <ul class="tips">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Sit up straight</b> with relaxed shoulders, like in the dotted outline.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Chin level, a touch up.</b> Not tucked down, not tilted back.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Camera at eye level.</b> Look at the lens, not at yourself.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Light on your face.</b> Avoid a bright window behind you.</span></li>
+          </ul>
+        </div>
+        <div class="rd-actions">
+          <button class="btn primary lg" id="beginBtn">I'm ready, begin</button>
+          <button class="btn ghost lg" id="backBtn">Back</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERVIEW -->
+  <section class="view" id="v-interview">
+    <div class="iv">
+      <div class="iv-cam">
+        <div class="cam-card" id="camCard">
+          <div class="cam-load" id="camLoad"><div class="spin"></div>Starting camera…</div>
+          <img id="cam" alt="Camera preview">
+          <div class="cam-top">
+            <span class="pill-g rec" id="recPill" hidden><i></i><b id="recTime">00:00</b></span>
+            <span class="spacer"></span>
+            <span class="pill-g" id="facePill"><i></i><span id="faceTxt">Looking for you…</span></span>
+          </div>
+          <div class="count" id="count" hidden><b id="countNum">3</b></div>
+          <div class="cam-bottom" id="camHint">Look at the camera and answer out loud.</div>
+        </div>
+      </div>
+      <div class="iv-main">
+        <div class="meta-row">
+          <span class="chip" id="roundChip">Question 1</span>
+          <span class="chip" id="diffChip" data-d="medium">Medium</span>
+          <span class="spacer"></span>
+          <button class="icon-btn" id="speakBtn" title="Read questions aloud" aria-label="Toggle reading questions aloud"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+          <button class="icon-btn" id="replayBtn" title="Replay question" aria-label="Replay question"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="btn ghost sm" id="endBtn">End interview</button>
+        </div>
+        <div class="card q-card">
+          <div class="eyebrow">Your question</div>
+          <div class="q-text" id="qText"></div>
+        </div>
+        <div class="controls" id="controls">
+          <button class="rec-btn" id="recBtn" aria-label="Start answer"><span></span></button>
+          <div class="rec-label" id="recLabel">Tap to answer</div>
+          <div class="wave" id="wave" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="hint" id="recHint">or press <kbd>Space</kbd></div>
+        </div>
+        <div class="card steps" id="steps" hidden>
+          <h3>Analysing your answer</h3>
+          <ul id="stepList"></ul>
+        </div>
+      </div>
+      <div class="iv-result" id="result"></div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="view" id="v-summary"></section>
+
+</main>
+
+<section id="v-progress" hidden><iframe id="dash" title="Progress"></iframe></section>
+
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <h3 id="sheetTitle"></h3><p id="sheetBody"></p>
+    <div class="acts"><button class="btn ghost" id="sheetCancel">Keep going</button><button class="btn danger" id="sheetOk">End interview</button></div>
+  </div>
+</div>
+<div class="offline" id="offline" hidden><div><h2>Interview Coach has closed</h2><p>You can close this window.</p></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const TOKEN = "__TOKEN__";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const fmt = n => n === null || n === undefined ? '–' : Math.round(n);
+const pad = n => String(n).padStart(2, '0');
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+const scoreColor = v => v == null ? 'var(--faint)' : v >= 70 ? 'var(--green)' : v >= 40 ? 'var(--orange)' : 'var(--red)';
+const scoreGrad = v => v == null ? ['#8e8e93', '#c7c7cc'] : v >= 70 ? ['#30d158', '#b6f27a'] : v >= 40 ? ['#ff9f0a', '#ffd479'] : ['#ff453a', '#ff9a8f'];
+const stressColor = s => s === 'Low' ? 'var(--green)' : s === 'Medium' ? 'var(--orange)' : s === 'High' ? 'var(--red)' : 'var(--faint)';
+const STRESS_VAL = {Low: 100, Medium: 50, High: 0};
+
+let S = null, tab = 'practice', view = null, camOn = false, dashLoaded = false;
+let counting = false, cdTimer = null, fails = 0, lastNotice = null;
+let lastQ = null, lastResultKey = null, lastChecksKey = null, lastSummaryKey = null, lastStepsKey = null;
+
+/* ---------- theme ---------- */
+const SUN = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function setTheme(t, notifyFrame) {
+  document.documentElement.dataset.theme = t;
+  $('#themeBtn').innerHTML = t === 'dark' ? SUN : MOON;
+  try { localStorage.setItem('ic-theme', t); } catch (e) {}
+  if (notifyFrame) { try { $('#dash').contentWindow.postMessage({theme: t}, '*'); } catch (e) {} }
+}
+(function () {
+  let t = null;
+  try { t = localStorage.getItem('ic-theme'); } catch (e) {}
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  setTheme(t, false);
+})();
+$('#themeBtn').onclick = () => {
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
+  lastResultKey = lastSummaryKey = null;   // redraw rings with new theme tokens
+  if (S) apply();
+};
+
+/* ---------- helpers ---------- */
+let toastTimer;
+function toast(msg, ms) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms || 3000);
+}
+async function api(path, body) {
+  try {
+    const r = await fetch(path, {method: 'POST', headers: {'X-Token': TOKEN, 'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
+    return await r.json();
+  } catch (e) { toast('Lost connection to the app'); return {ok: false}; }
+}
+function ring(v, o) {
+  o = Object.assign({size: 120, stroke: 12, label: '', font: 34, grad: scoreGrad(v)}, o || {});
+  const r = (o.size - o.stroke) / 2, c = 2 * Math.PI * r, h = o.size / 2, id = 'g' + Math.random().toString(36).slice(2, 8);
+  return `<div class="ring" style="width:${o.size}px;height:${o.size}px"><svg viewBox="0 0 ${o.size} ${o.size}">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${o.grad[0]}"/><stop offset="1" stop-color="${o.grad[1]}"/></linearGradient></defs>
+    <circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${o.grad[0]}" stroke-opacity=".16" stroke-width="${o.stroke}"/>
+    ${v == null ? '' : `<circle class="ring-fg" data-c="${c}" data-v="${clamp(v, 0, 100)}" cx="${h}" cy="${h}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${o.stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" transform="rotate(-90 ${h} ${h})"/>`}
+    </svg><div class="ring-mid"><b style="font-size:${o.font}px">${fmt(v)}</b>${o.label ? `<span>${o.label}</span>` : ''}</div></div>`;
+}
+function animate(root) {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$('.ring-fg', root).forEach(el => { const c = +el.dataset.c, v = +el.dataset.v; el.style.strokeDashoffset = c * (1 - v / 100); });
+    $$('.fl[data-w]', root).forEach(el => el.style.width = el.dataset.w + '%');
+  }));
+}
+const VERDICT = {correct: ['Correct', 'var(--green)'], partially_correct: ['Partially correct', 'var(--orange)'], incorrect: ['Incorrect', 'var(--red)'], no_answer: ['No answer heard', 'var(--red)'], evaluation_error: ['Not scored', 'var(--muted)']};
+const verdictPill = v => { const x = VERDICT[v] || (v ? [v.replace(/_/g, ' '), 'var(--muted)'] : null); return x ? `<span class="pill" style="color:${x[1]};background:color-mix(in srgb, ${x[1]} 14%, transparent)">${esc(x[0])}</span>` : ''; };
+const subBars = r => [['correctness', 'Correctness'], ['completeness', 'Completeness'], ['understanding', 'Understanding'], ['clarity', 'Clarity']]
+  .filter(([k]) => r[k] != null)
+  .map(([k, l]) => `<div class="sub-row"><div class="top"><span>${l}</span><b>${fmt(r[k])}</b></div><div class="tr"><div class="fl" data-w="${clamp(r[k], 0, 100)}" style="background:${scoreColor(r[k])}"></div></div></div>`).join('');
+
+/* ---------- views ---------- */
+function currentView() {
+  if (S.screen === 'interview') return 'interview';
+  if (S.screen === 'ready') return 'ready';
+  if (tab === 'progress') return 'progress';
+  return S.screen === 'summary' ? 'summary' : 'home';
+}
+function showView(v) {
+  if (v === view) return;
+  const prev = view; view = v;
+  $('#main').hidden = v === 'progress';
+  $('#v-progress').hidden = v !== 'progress';
+  ['home', 'ready', 'interview', 'summary'].forEach(n => $('#v-' + n).classList.toggle('active', n === v));
+  const camEl = v === 'ready' ? $('#camR') : v === 'interview' ? $('#cam') : null;
+  ['#cam', '#camR'].forEach(s => { const i = $(s); if (i !== camEl) i.removeAttribute('src'); });
+  if (camEl) {
+    (v === 'ready' ? $('#camRLoad') : $('#camLoad')).hidden = false;
+    camEl.src = '/video?' + Date.now();
+  }
+  if (v === 'progress') {
+    if (!dashLoaded) { $('#dash').src = '/dashboard'; dashLoaded = true; }
+  }
+  if (v === 'home') api('/api/recheck');
+  window.scrollTo({top: 0});
+}
+$('#cam').addEventListener('load', () => { $('#camLoad').hidden = true; });
+$('#camR').addEventListener('load', () => { $('#camRLoad').hidden = true; });
+$$('#seg button').forEach(b => b.onclick = () => { tab = b.dataset.tab; if (S) apply(); });
+$('#progBtn').onclick = () => { tab = 'progress'; if (S) apply(); };
+
+function apply() {
+  const v = currentView();
+  showView(v);
+  $('#seg').style.visibility = (S.screen === 'interview' || S.screen === 'ready') ? 'hidden' : 'visible';
+  $$('#seg button').forEach(b => b.classList.toggle('on', b.dataset.tab === (tab === 'progress' ? 'progress' : 'practice')));
+  if (S.notice && S.notice.id !== lastNotice) {
+    if (lastNotice !== null && S.notice.text) toast(S.notice.text, 4500);
+    lastNotice = S.notice.id;
+  }
+  if (v === 'home') renderHome();
+  if (v === 'ready') renderReady();
+  if (v === 'interview') renderInterview();
+  if (v === 'summary') renderSummary();
+}
+
+/* ---------- get ready ---------- */
+const POS_CHECKS = [['face', 'Face in view'], ['centered', 'Centered in the oval'], ['distance', 'Good distance'], ['level', 'Head level']];
+let lastPosKey = null;
+function renderReady() {
+  const g = S.guide || {ok: false, msg: 'Looking for you…', checks: {}};
+  $('#guide').classList.toggle('ok', !!g.ok);
+  $('#facePillR').classList.toggle('ok', !!S.face);
+  $('#faceTxtR').textContent = S.face ? 'Face detected' : 'Can’t see your face';
+  const lm = $('#liveMsg'); lm.textContent = g.msg; lm.classList.toggle('ok', !!g.ok);
+  const key = JSON.stringify(g.checks);
+  if (key !== lastPosKey) {
+    lastPosKey = key;
+    $('#posList').innerHTML = POS_CHECKS.map(([k, l]) => {
+      const ok = !!(g.checks && g.checks[k]);
+      return `<li class="row"><span class="st ${ok ? 'ok' : 'idle'}">${ok ? ICO.ok : ''}</span><div class="rt"><b>${l}</b></div></li>`;
+    }).join('');
+  }
+  $('#beginBtn').className = 'btn lg ' + (g.ok ? 'primary' : 'ghost');
+}
+$('#beginBtn').onclick = () => { lastQ = null; api('/api/begin'); };
+$('#backBtn').onclick = () => api('/api/cancel');
+
+/* ---------- home ---------- */
+const ICO = {
+  ok: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  warn: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M12 6v8M12 18v.5"/></svg>',
+  bad: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  checking: '<div class="spin"></div>'
+};
+function renderHome() {
+  const key = JSON.stringify([S.checks, S.can_start, S.starting]);
+  if (key === lastChecksKey) return;
+  lastChecksKey = key;
+  const cs = S.checks;
+  const bad = cs.some(c => c.status === 'bad'), chk = cs.some(c => c.status === 'checking'), warn = cs.some(c => c.status === 'warn');
+  $('#checkTitle').textContent = chk ? 'Checking your setup…' : bad ? 'Something needs attention' : warn ? 'Ready, with some limits' : 'Everything is ready';
+  $('#checkSub').textContent = chk ? '' : bad ? 'Fix the red item to begin.' : warn ? 'Orange items are optional. The interview still runs.' : 'Camera, microphone and models look good.';
+  $('#checkList').innerHTML = cs.map(c => `<li class="row"><span class="st ${c.status}">${ICO[c.status]}</span><div class="rt"><b>${esc(c.label)}</b><span>${esc(c.detail || '')}</span></div></li>`).join('');
+  const b = $('#startBtn');
+  b.disabled = !S.can_start || S.starting;
+  b.textContent = S.starting ? 'Opening camera…' : 'Start interview';
+}
+$('#recheckBtn').onclick = () => api('/api/recheck');
+async function startInterview() {
+  if (!S || S.starting || S.screen === 'interview') return;
+  tab = 'practice';
+  const r = await api('/api/start');
+  if (r && r.ok === false && r.error) toast(r.error, 5000);
+}
+$('#startBtn').onclick = startInterview;
+window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.start) startInterview(); });
+
+/* ---------- interview ---------- */
+const STEP_ICON = {
+  pending: '<span class="dotp"></span>',
+  active: '<div class="spin"></div>',
+  done: '<span class="tick">' + ICO.ok + '</span>',
+  skipped: '<span class="dash"></span>'
+};
+function renderInterview() {
+  const q = S.q;
+  if (q.text !== lastQ) {
+    lastQ = q.text;
+    const el = $('#qText'); el.textContent = q.text;
+    el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+  }
+  $('#roundChip').textContent = 'Question ' + q.round;
+  const d = $('#diffChip'); d.textContent = cap(q.difficulty); d.dataset.d = q.difficulty;
+
+  const fp = $('#facePill');
+  fp.classList.toggle('ok', !!S.face);
+  $('#faceTxt').textContent = S.face ? 'Face detected' : 'Can’t see your face';
+
+  const rec = S.recording, proc = S.processing;
+  $('#recPill').hidden = !rec;
+  $('#recTime').textContent = pad(Math.floor(S.rec_secs / 60)) + ':' + pad(S.rec_secs % 60);
+  $('#camHint').hidden = rec || proc || counting;
+
+  $('#controls').hidden = proc;
+  $('#steps').hidden = !proc;
+  const btn = $('#recBtn');
+  btn.classList.toggle('recording', rec);
+  btn.disabled = proc || S.closing || S.exhausted || (S.speaking && !rec && !counting);
+  btn.setAttribute('aria-label', rec ? 'Stop answer' : 'Start answer');
+  $('#recLabel').textContent = S.exhausted ? 'That was the last question' : S.closing ? 'Finishing up…' : counting ? 'Get ready…' : rec ? 'Tap to finish' : S.speaking ? 'Listen to the question…' : 'Tap to answer';
+  $('#recHint').hidden = rec || S.exhausted || S.closing;
+  $('#recHint').innerHTML = S.exhausted ? '' : 'or press <kbd>Space</kbd>';
+  $('#wave').hidden = !rec;
+  if (rec) {
+    const pat = [.55, .8, 1, .75, 1, .8, .55];
+    $$('#wave i').forEach((el, i) => el.style.height = (6 + clamp(S.level, 0, 1) * 28 * pat[i] * (0.8 + Math.random() * 0.4)) + 'px');
+  }
+  $('#speakBtn').classList.toggle('off', !S.speak);
+  $('#endBtn').className = 'btn sm ' + (S.exhausted ? 'primary' : 'ghost');
+
+  const sk = JSON.stringify(S.steps);
+  if (sk !== lastStepsKey) {
+    lastStepsKey = sk;
+    $('#stepList').innerHTML = S.steps.map(s => `<li class="${s.state}"><span class="si">${STEP_ICON[s.state] || ''}</span><span>${esc(s.name)}${s.state === 'skipped' ? ' (skipped)' : ''}</span></li>`).join('');
+  }
+  renderResult();
+}
+function renderResult() {
+  const r = S.result, box = $('#result');
+  if (!r) { box.innerHTML = ''; lastResultKey = null; return; }
+  const key = 'r' + r.round + document.documentElement.dataset.theme;
+  if (key === lastResultKey) return;
+  lastResultKey = key;
+  const tags = []
+    .concat((r.strengths || []).map(t => `<span class="tag good">${esc(t)}</span>`))
+    .concat((r.missing || []).map(t => `<span class="tag gap">${esc(t)}</span>`));
+  const meta = [];
+  if (r.stress && r.stress !== 'Unknown') meta.push(`<span class="tag neutral" style="color:${stressColor(r.stress)}">${esc(r.stress)} voice stress</span>`);
+  if (r.gaze != null) meta.push(`<span class="tag neutral">Eye contact ${fmt(r.gaze)}%</span>`);
+  if (r.emotion != null) meta.push(`<span class="tag neutral">Expression ${fmt(r.emotion)}%</span>`);
+  if (r.confidence != null) meta.push(`<span class="tag neutral">Confidence ${fmt(r.confidence)}%</span>`);
+  box.innerHTML = `<div class="card" style="animation:fade .5s both">
+    <div class="res-head">
+      ${ring(r.score, {size: 104, stroke: 11, font: 30})}
+      <div class="txt"><div class="eyebrow">Feedback on question ${r.round}</div><div style="margin-top:6px">${verdictPill(r.verdict)}</div>
+        <p>${esc(r.feedback || (r.error ? 'This answer could not be scored.' : ''))}</p></div>
+    </div>
+    ${subBars(r) ? `<div class="subs">${subBars(r)}</div>` : ''}
+    ${tags.length ? `<div class="tags">${tags.join('')}</div>` : ''}
+    ${meta.length ? `<div class="tags">${meta.join('')}</div>` : ''}
+    ${r.transcript ? `<details class="said"><summary>What you said</summary><div class="quote">${esc(r.transcript)}</div></details>` : ''}
+  </div>`;
+  animate(box);
+}
+
+function cancelCountdown() { clearTimeout(cdTimer); counting = false; $('#count').hidden = true; if (S) renderInterview(); }
+function onRec() {
+  if (!S || S.screen !== 'interview' || S.processing || S.closing || S.exhausted) return;
+  if (counting) { cancelCountdown(); return; }
+  if (S.recording) { api('/api/record'); return; }
+  if (S.speaking) return;
+  counting = true;
+  let n = 3;
+  const tick = () => {
+    if (n === 0) { counting = false; $('#count').hidden = true; api('/api/record'); return; }
+    $('#count').hidden = false;
+    const el = $('#countNum'); el.textContent = n; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    n--; cdTimer = setTimeout(tick, 800);
+  };
+  tick(); renderInterview();
+}
+$('#recBtn').onclick = onRec;
+$('#speakBtn').onclick = () => api('/api/speak', {on: !S.speak});
+$('#replayBtn').onclick = () => api('/api/replay');
+document.addEventListener('keydown', e => {
+  if (e.code === 'Escape' && !$('#scrim').hidden) { closeSheet(); return; }
+  if (e.code === 'Space' && view === 'interview' && $('#scrim').hidden) { e.preventDefault(); if (!e.repeat) onRec(); }
+});
+document.addEventListener('keyup', e => { if (e.code === 'Space' && view === 'interview') e.preventDefault(); });
+
+/* ---------- end sheet ---------- */
+function closeSheet() { $('#scrim').hidden = true; }
+$('#sheetCancel').onclick = closeSheet;
+$('#scrim').addEventListener('click', e => { if (e.target.id === 'scrim') closeSheet(); });
+$('#endBtn').onclick = () => {
+  if (!S) return;
+  cancelCountdown();
+  const n = S.rounds_done;
+  $('#sheetTitle').textContent = 'End this interview?';
+  $('#sheetBody').textContent = S.recording ? 'Your current answer will be analysed and saved first.'
+    : S.processing ? 'The answer being analysed will be saved, then your summary opens.'
+    : n ? `${n} completed ${n === 1 ? 'round is' : 'rounds are'} saved to your history.` : 'No rounds have been completed yet, so nothing will be saved.';
+  $('#scrim').hidden = false;
+};
+$('#sheetOk').onclick = async () => { closeSheet(); await api('/api/end'); };
+
+/* ---------- summary ---------- */
+function renderSummary() {
+  const m = S.summary;
+  const key = JSON.stringify(m) + document.documentElement.dataset.theme;
+  if (key === lastSummaryKey) return;
+  lastSummaryKey = key;
+  const a = m.avg_score;
+  const title = a == null ? 'Session complete' : a >= 70 ? 'Strong session.' : a >= 40 ? 'Solid practice.' : 'Keep practising.';
+  const comp = m.avg_composure;
+  const rows = m.rows.map(r => `<details><summary>
+      <span class="badge">${esc(r.round)}</span>
+      <div><div class="q-t">${esc(r.question)}</div><div class="meta"><span class="chip" data-d="${esc(r.difficulty)}">${esc(cap(r.difficulty))}</span>${r.stress && r.stress !== 'Unknown' ? `<span class="chip" style="color:${stressColor(r.stress)}">${esc(r.stress)} stress</span>` : ''}${r.confidence != null ? `<span class="chip">${fmt(r.confidence)}% confidence</span>` : ''}</div></div>
+      ${verdictPill(r.verdict) || '<span></span>'}
+      <span class="score" style="color:${scoreColor(r.score)}">${fmt(r.score)}</span><span class="chev"></span></summary>
+      <div class="detail">
+        ${r.transcript ? `<div><div class="lbl">What you said</div><div class="quote">${esc(r.transcript)}</div></div>` : ''}
+        ${r.feedback ? `<div><div class="lbl">Feedback</div><div>${esc(r.feedback)}</div></div>` : ''}
+        ${subBars(r) ? `<div class="subs" style="margin-top:0">${subBars(r)}</div>` : ''}
+      </div></details>`).join('');
+  $('#v-summary').innerHTML = `
+    <div class="sum-hero"><div class="eyebrow">${esc(m.date)}</div><h1>${title}</h1><p>${m.n} ${m.n === 1 ? 'round' : 'rounds'} completed</p></div>
+    <div class="sum-rings">
+      <div class="item">${ring(a, {size: 132, stroke: 13, font: 38, grad: ['#ff2d55', '#ff8aa0']})}Answer score</div>
+      <div class="item">${ring(m.avg_confidence, {size: 132, stroke: 13, font: 38, grad: ['#30d158', '#b6f27a']})}Confidence</div>
+      <div class="item">${ring(comp, {size: 132, stroke: 13, font: 38, grad: ['#0a84ff', '#6fd3ff']})}Composure</div>
+    </div>
+    <div class="card rounds"><div class="group-h" style="padding:0 0 8px"><h2>Every round<small>Select a round to read your transcript and feedback</small></h2></div>${rows}</div>
+    <div class="sum-actions">
+      <button class="btn primary lg" id="sumNew">New interview</button>
+      <button class="btn ghost lg" id="sumProg">View full progress</button>
+      <button class="btn ghost lg" id="sumHome">Done</button>
+    </div>
+    <p class="note">Saved to ${esc(m.log_name)}</p>`;
+  $('#sumNew').onclick = async () => { await api('/api/home'); startInterview(); };
+  $('#sumProg').onclick = () => { tab = 'progress'; apply(); };
+  $('#sumHome').onclick = async () => { await api('/api/home'); };
+  animate($('#v-summary'));
+}
+
+/* ---------- polling ---------- */
+async function poll() {
+  try {
+    const r = await fetch('/api/state', {cache: 'no-store'});
+    S = await r.json(); fails = 0;
+    $('#offline').hidden = true;
+    apply();
+  } catch (e) {
+    if (++fails >= 4) $('#offline').hidden = false;
+  }
+  setTimeout(poll, 400);
+}
+window.addEventListener('pagehide', () => { try { navigator.sendBeacon('/api/bye'); } catch (e) {} });
+poll();
+</script>
+</body>
+</html>

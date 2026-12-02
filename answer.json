@@ -1,0 +1,77 @@
+
+{
+  "answers": [
+    {
+      "id": "e1",
+      "topic": "Signal Processing",
+      "difficulty": "easy",
+      "text": "Analog signals are continuous in time and amplitude, meaning they can have any value within a range. Digital signals are discrete and represented using binary values (0s and 1s). For example, a traditional microphone produces an analog signal, while an audio file stored on a computer is digital."
+    },
+    {
+      "id": "e2",
+      "topic": "Analog Electronics",
+      "difficulty": "easy",
+      "text": "A PN junction diode is a semiconductor device formed by joining P-type and N-type materials. It allows current to flow mainly in one direction. In forward bias, the diode conducts current because the depletion region becomes narrower. In reverse bias, it blocks current because the depletion region becomes wider."
+    },
+    {
+      "id": "e3",
+      "topic": "VLSI Design",
+      "difficulty": "easy",
+      "text": "NMOS technology uses only N-channel MOSFETs for logic circuits, while CMOS technology uses both NMOS and PMOS transistors. NMOS circuits generally consume more static power, whereas CMOS circuits consume very little static power and are widely used in modern digital ICs."
+    },
+    {
+      "id": "e4",
+      "topic": "Signal Processing",
+      "difficulty": "easy",
+      "text": "The Nyquist sampling theorem states that a continuous signal must be sampled at a frequency at least twice its highest frequency component to reconstruct it accurately. This minimum frequency is called the Nyquist rate. For example, if a signal contains frequencies up to 5 kHz, it must be sampled at 10 kHz or higher to avoid aliasing."
+    },
+    {
+      "id": "m1",
+      "topic": "Signal Processing",
+      "difficulty": "medium",
+      "text": "Fourier Series represents a periodic signal as a sum of sine and cosine waves with different frequencies. Fourier Transform represents an aperiodic signal in terms of its frequency components. For example, a periodic square wave can be represented using Fourier Series, while a single pulse can be analyzed using Fourier Transform."
+    },
+    {
+      "id": "m2",
+      "topic": "Analog Electronics",
+      "difficulty": "medium",
+      "text": "An operational amplifier (op-amp) is a high-gain differential amplifier that amplifies the voltage difference between its inverting and non-inverting inputs. It has high input impedance and low output impedance. With negative feedback, it can perform mathematical operations. Applications include voltage amplification, addition, subtraction, integration, differentiation, and active filtering."
+    },
+    {
+      "id": "m3",
+      "topic": "VLSI Design",
+      "difficulty": "medium",
+      "text": "A CMOS inverter consists of one PMOS and one NMOS transistor connected together. When the input is LOW, the PMOS turns ON and the NMOS turns OFF, producing a HIGH output. When the input is HIGH, the NMOS turns ON and the PMOS turns OFF, producing a LOW output. Its voltage transfer characteristic (VTC) shows the relationship between input and output voltage, with a sharp transition around the switching threshold."
+    },
+    {
+      "id": "m4",
+      "topic": "Signal Processing",
+      "difficulty": "medium",
+      "text": "Convolution is a mathematical operation used to determine the output of a linear time-invariant (LTI) system when its input and impulse response are known. It involves flipping, shifting, multiplying, and integrating or summing two signals. For a continuous-time system, y(t) = x(t) * h(t) = ∫x(τ)h(t-τ)dτ. Here, x(t) is the input, h(t) is the impulse response, and y(t) is the output."
+    },
+    {
+      "id": "h1",
+      "topic": "Signal Processing",
+      "difficulty": "hard",
+      "text": "To design a digital low-pass FIR filter using the window method, first specify the cutoff frequency and sampling frequency. Calculate the normalized cutoff frequency as ωc = 2πfc/fs. Next, determine the ideal low-pass filter impulse response: h_d[n] = sin(ωc(n-M))/(π(n-M)) for n ≠ M, and h_d[M] = ωc/π, where M = (N-1)/2. Choose a window such as Hamming, Hanning, or Rectangular. Multiply the ideal impulse response by the selected window: h[n] = h_d[n]w[n]. The resulting coefficients form the FIR filter. Finally, verify its frequency response to check whether it meets the required specifications."
+    },
+    {
+      "id": "h2",
+      "topic": "Analog Electronics",
+      "difficulty": "hard",
+      "text": "A multistage BJT amplifier consists of two or more amplifier stages connected in cascade. The overall voltage gain is the product of the individual stage gains: Av = Av1 × Av2 × ... × Avn. In decibels, the gains are added. The input impedance is approximately the input impedance of the first stage, while the output impedance is approximately the output impedance of the last stage. Interstage loading must be considered because the input impedance of the next stage affects the voltage gain of the previous stage. Small-signal equivalent circuits are used to calculate voltage gain, input impedance, and output impedance."
+    },
+    {
+      "id": "h3",
+      "topic": "VLSI Design",
+      "difficulty": "hard",
+      "text": "The major sources of power consumption in CMOS circuits are dynamic power, short-circuit power, and static power. Dynamic power occurs when circuit capacitances charge and discharge during switching and is given by Pdynamic = αCLVDD²f, where α is the switching activity, CL is the load capacitance, VDD is the supply voltage, and f is the operating frequency. Short-circuit power occurs when PMOS and NMOS transistors conduct simultaneously during switching. Static power mainly results from leakage currents when transistors are not switching. Techniques to reduce power include lowering supply voltage, reducing clock frequency, using clock gating, minimizing switching activity, reducing capacitance, using multi-threshold CMOS, and applying power gating."
+    },
+    {
+      "id": "h4",
+      "topic": "VLSI Design",
+      "difficulty": "hard",
+      "text": "To design a CMOS logic circuit, first simplify the given Boolean expression using Boolean algebra or Karnaugh maps. Construct the pull-down network using NMOS transistors, which implements the conditions for the output to become LOW. Construct the complementary pull-up network using PMOS transistors, which implements the conditions for the output to become HIGH. NMOS transistors connected in series implement AND conditions, while parallel connections implement OR conditions in the pull-down network. The PMOS network uses the complementary arrangement. Area optimization can be achieved by simplifying the Boolean expression, reducing transistor count, sharing common logic terms, and minimizing transistor sizes while maintaining performance."
+    }
+  ]
+}

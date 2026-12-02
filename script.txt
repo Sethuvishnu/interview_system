@@ -1,0 +1,4 @@
+cd C:\Users\vishnu\Downloads\CLG\Final_year\distraction-system
+venv\Scripts\activate
+
+python interview_app.py

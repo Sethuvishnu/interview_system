@@ -1,0 +1,79 @@
+
+{
+  "questions": [
+    {
+      "id": "e1",
+      "topic": "Signal Processing",
+      "difficulty": "easy",
+      "text": "What is the difference between analog and digital signals?"
+    },
+    {
+      "id": "e2",
+      "topic": "Analog Electronics",
+      "difficulty": "easy",
+      "text": "What is a PN junction diode, and how does it work?"
+    },
+    {
+      "id": "e3",
+      "topic": "VLSI Design",
+      "difficulty": "easy",
+      "text": "What is the difference between CMOS and NMOS technology?"
+    },
+    {
+      "id": "e4",
+      "topic": "Signal Processing",
+      "difficulty": "easy",
+      "text": "What is the Nyquist sampling theorem, and why is it important?"
+    },
+
+    {
+      "id": "m1",
+      "topic": "Signal Processing",
+      "difficulty": "medium",
+      "text": "Explain the difference between Fourier Series and Fourier Transform with an example."
+    },
+    {
+      "id": "m2",
+      "topic": "Analog Electronics",
+      "difficulty": "medium",
+      "text": "Explain the working of an operational amplifier and its applications."
+    },
+    {
+      "id": "m3",
+      "topic": "VLSI Design",
+      "difficulty": "medium",
+      "text": "Explain the CMOS inverter operation and its voltage transfer characteristics."
+    },
+    {
+      "id": "m4",
+      "topic": "Signal Processing",
+      "difficulty": "medium",
+      "text": "What is convolution, and how is it used to determine the output of an LTI system?"
+    },
+
+    {
+      "id": "h1",
+      "topic": "Signal Processing",
+      "difficulty": "hard",
+      "text": "Design a digital low-pass FIR filter using the window method for a given cutoff frequency and sampling frequency."
+    },
+    {
+      "id": "h2",
+      "topic": "Analog Electronics",
+      "difficulty": "hard",
+      "text": "Analyze a multistage BJT amplifier and determine its overall voltage gain, input impedance, and output impedance."
+    },
+    {
+      "id": "h3",
+      "topic": "VLSI Design",
+      "difficulty": "hard",
+      "text": "Explain the major sources of power consumption in CMOS circuits and discuss techniques to reduce dynamic and static power."
+    },
+    {
+      "id": "h4",
+      "topic": "VLSI Design",
+      "difficulty": "hard",
+      "text": "Design a CMOS logic circuit for a given Boolean expression and explain its transistor-level implementation and area optimization."
+    }
+  ]
+}
