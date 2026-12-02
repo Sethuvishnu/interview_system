@@ -37,7 +37,11 @@ This project is a real-time distraction detection system that uses MediaPipe and
 3. Run the program:
 
     ```bash
-    python main.py
+    
+    cd C:\Users\vishnu\Downloads\CLG\Final_year\distraction-system
+    venv\Scripts\activate
+
+    python interview_app.py
     ```
 
 ## Usage
